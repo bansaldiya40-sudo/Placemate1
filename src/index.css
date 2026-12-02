@@ -1,0 +1,337 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Buddy System Palette */
+  --forest: #1F7A5C;
+  --forest-dark: #165C45;
+  --mint: #CFF3E0;
+  --cream: #FFF8EC;
+  --coral: #FF7A66;
+  --ink: #14213D;
+  --lime: #C8F169;
+  --white: #FFFFFF;
+
+  /* Semantic Status Tokens */
+  --status-eligible-bg: #C8F169;
+  --status-eligible-text: #14213D;
+  --status-almost-bg: #FFD9D2;
+  --status-almost-text: #8F2412;
+  --status-closed-bg: #E8E2D6;
+  --status-closed-text: rgba(20, 33, 61, 0.7);
+
+  /* White-label Swappable Variables */
+  --college-accent: var(--forest);
+  --college-name: "";
+  --college-logo: none;
+
+  /* Elevation & Depth */
+  --shadow-sticker: 3px 3px 0 var(--ink);
+  --shadow-sticker-pressed: 1px 1px 0 var(--ink);
+  --shadow-card: 0 6px 20px rgba(20, 33, 61, 0.08);
+}
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--cream);
+    color: var(--ink);
+    overflow-x: clip;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    line-height: 1.45;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid var(--college-accent);
+    outline-offset: 2px;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Buddy System Interactive Primitives */
+.buddy-pill-btn {
+  border: 2px solid var(--ink);
+  border-radius: 9999px;
+  box-shadow: var(--shadow-sticker);
+  transition: transform 160ms ease-out, box-shadow 160ms ease-out, background-color 160ms ease-out;
+}
+
+.buddy-pill-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.buddy-pill-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-sticker-pressed);
+}
+
+.buddy-sticker {
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow-sticker);
+}
+
+.buddy-bubble {
+  background-color: var(--white);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.buddy-card {
+  background-color: var(--white);
+  border: 1px solid rgba(20, 33, 61, 0.12);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out, border-color 200ms ease-out;
+}
+
+.buddy-card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(20, 33, 61, 0.11);
+  border-color: rgba(20, 33, 61, 0.2);
+}
+
+.buddy-mission-card {
+  background-color: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out;
+}
+
+.buddy-mission-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(20, 33, 61, 0.1);
+}
+
+/* White-label College Slot driven cleanly by CSS Variables */
+.college-brand-logo {
+  background-image: var(--college-logo);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.college-brand-name::before {
+  content: var(--college-name);
+}
+
+/* Mascot Idle Animations (Lanyard Sway + Occasional Blink) */
+@keyframes mate-sway {
+  0%, 100% {
+    transform: rotate(-2.2deg);
+  }
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+
+@keyframes mate-blink {
+  0%, 92%, 96%, 100% {
+    transform: scaleY(1);
+  }
+  94% {
+    transform: scaleY(0.08);
+  }
+}
+
+.mate-sway {
+  transform-origin: 120px 0px;
+  animation: mate-sway 3s ease-in-out infinite;
+}
+
+.mate-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mate-blink 4.8s ease-in-out infinite;
+}
+
+/* Smooth Page Transitions (Fade + 8px Rise) */
+@keyframes buddy-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.buddy-page-enter {
+  animation: buddy-page-enter 220ms ease-out both;
+}
+
+/* Confetti Burst Animation */
+@keyframes buddy-confetti-pop {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(0.8);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.95);
+  }
+}
+
+.buddy-confetti-piece {
+  animation: buddy-confetti-pop 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Staggered Sticker Pop-In Animation (Eligibility Results) */
+@keyframes buddy-sticker-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.buddy-sticker-pop {
+  animation: buddy-sticker-pop 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Progress Ring Fill Animation */
+@keyframes buddy-ring-fill {
+  from {
+    stroke-dashoffset: var(--ring-circumference, 264);
+  }
+  to {
+    stroke-dashoffset: var(--ring-target, 0);
+  }
+}
+
+.buddy-ring-progress {
+  animation: buddy-ring-fill 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Brand Skeleton Loader */
+@keyframes buddy-skeleton-pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.buddy-skeleton {
+  background: linear-gradient(90deg, #F3EBDC 0%, var(--mint) 50%, #F3EBDC 100%);
+  border-radius: 14px;
+  animation: buddy-skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+/* Mate Thinking Animated Dots */
+@keyframes buddy-dot-bounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.buddy-thinking-dot {
+  animation: buddy-dot-bounce 1.2s ease-in-out infinite;
+}
+
+.buddy-thinking-dot-2 {
+  animation-delay: 160ms;
+}
+
+.buddy-thinking-dot-3 {
+  animation-delay: 320ms;
+}
+
+/* Dedicated fixed-position portal isolating Dialogflow Messenger from document flow */
+#placemate-df-portal {
+  position: fixed;
+  inset: auto 0 0 auto;
+  width: 0;
+  height: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 50;
+  contain: layout style;
+}
+
+/* Official Dialogflow Messenger theme tokens styled as Mate (Buddy System) */
+df-messenger {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  overflow: visible;
+  pointer-events: auto;
+  --df-messenger-button-titlebar-color: #1F7A5C;
+  --df-messenger-button-titlebar-font-color: #FFFFFF;
+  --df-messenger-chat-background-color: #FFF8EC;
+  --df-messenger-font-color: #14213D;
+  --df-messenger-bot-message: #FFFFFF;
+  --df-messenger-user-message: #1F7A5C;
+  --df-messenger-send-icon: #1F7A5C;
+  --df-messenger-input-box-color: #FFFFFF;
+  --df-messenger-input-font-color: #14213D;
+  --df-messenger-input-placeholder-font-color: rgba(20, 33, 61, 0.55);
+  --df-messenger-minimized-chat-close-icon-color: #FFFFFF;
+  --df-messenger-chip-color: #FFFFFF;
+  --df-messenger-chip-border-color: #14213D;
+  font-family: var(--font-sans);
+  z-index: 50;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .mate-sway,
+  .mate-blink,
+  .buddy-page-enter,
+  .buddy-confetti-piece,
+  .buddy-sticker-pop,
+  .buddy-ring-progress,
+  .buddy-skeleton,
+  .buddy-thinking-dot {
+    animation: none !important;
+  }
+  .buddy-pill-btn,
+  .buddy-card,
+  .buddy-mission-card {
+    transition: none !important;
+  }
+}

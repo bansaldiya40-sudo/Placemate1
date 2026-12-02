@@ -1,0 +1,6 @@
+{
+  "name": "PlaceMate – Your Smart Placement Assistant",
+  "description": "Your Smart Placement Assistant – Making your placement journey simpler, smarter and more organised.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
